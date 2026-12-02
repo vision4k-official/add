@@ -1573,6 +1573,13 @@ label{color:#000!important}
 .dev-status.bad{background:linear-gradient(120deg,rgba(238,53,80,.16),rgba(18,55,91,.45));border-color:rgba(238,53,80,.45)}
 .dev-status.bad .ds-ic{background:linear-gradient(135deg,#ee3550,#c1173a)}.dev-status.bad .ds-eyebrow{color:#ff9aa9}
 </style>
+<style id="ds-center">
+#pair .dev-status{max-width:460px;margin:0 auto 20px}
+#pair .grid{grid-template-columns:1fr !important;max-width:460px;margin-left:auto;margin-right:auto;gap:16px}
+#pair .grid label{display:block;text-align:center}
+#pair .grid input{text-align:center}
+#pair #key{text-align:left}
+</style>
 </head>
 <body>
 
@@ -1861,6 +1868,10 @@ dt.forEach(function(d,i){d.addEventListener("click",function(){go(i);run()})});r
     </div>
     <div class="divider" aria-hidden="true"></div>
 
+    <div id="devStatus" class="dev-status" hidden>
+        <div class="ds-ic" id="dsIc" aria-hidden="true"></div>
+        <div class="ds-tx"><div class="ds-eyebrow" id="dsEye">DEVICE STATUS</div><div class="ds-title" id="dsTitle"></div><div class="ds-sub" id="dsSub"></div></div>
+      </div>
     <div class="grid">
       <div>
         <label for="mac">MAC ADDRESS</label>
@@ -1891,10 +1902,6 @@ dt.forEach(function(d,i){d.addEventListener("click",function(){go(i);run()})});r
     </details>
 
     <div id="manager" class="manager">
-      <div id="devStatus" class="dev-status" hidden>
-        <div class="ds-ic" id="dsIc" aria-hidden="true"></div>
-        <div class="ds-tx"><div class="ds-eyebrow" id="dsEye">DEVICE STATUS</div><div class="ds-title" id="dsTitle"></div><div class="ds-sub" id="dsSub"></div></div>
-      </div>
       <div class="manager-head">
         <h3>Your Playlists</h3>
         <div class="head-right">
@@ -2442,6 +2449,7 @@ function formatMacInput(el) {
       $("manager").classList.remove("show");
     setPaired(false);
       setStatus(err.message || "Could not connect device.", "err");
+      try { if (window.v4kStatusFail) window.v4kStatusFail(mac, err.message || ""); } catch (e) {}
     } finally {
       $("connect").disabled = false;
     }
@@ -3362,6 +3370,8 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
     var mac="";try{mac=sessionStorage.getItem("vision4k_mac")||"";}catch(e){}
     var known=(tv!==undefined&&tv!==null)||!!raw;
     if(!known){box.hidden=true;return;}
+    /* a trial never lasts longer than 31 days: if the flag still says trial but the date is further away, the device was activated */
+    if(trial&&n!==null&&n>31)trial=false;
     var life=(m&&+m[1]>=2090);
     var kind="ok",title,sub;
     if(life&&!trial){title="Lifetime access";sub="Your device is activated permanently. No expiry date.";}
@@ -3376,6 +3386,16 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
     $("dsIc").innerHTML=ICON[kind];
     $("dsEye").textContent="DEVICE RECOGNIZED"+(mac?" \u00b7 "+mac:"");
     $("dsTitle").textContent=title; $("dsSub").textContent=sub; box.hidden=false;
+  };
+  window.v4kStatusFail=function(mac,msg){
+    var box=$("devStatus"); if(!box) return;
+    if(!/expired/i.test(msg)){box.hidden=true;return;}
+    box.className="dev-status bad";
+    $("dsIc").innerHTML=ICON.bad;
+    $("dsEye").textContent="DEVICE RECOGNIZED"+(mac?" \u00b7 "+mac:"");
+    $("dsTitle").textContent="Access expired";
+    $("dsSub").textContent="The access for this device has ended. Need help? vision4k.support@gmail.com";
+    box.hidden=false;
   };
   /* remember the MAC (never the key) on this browser */
   try{var last=localStorage.getItem("vision4k_mac_last"),el=$("mac");if(last&&el&&!el.value)el.value=last;}catch(e){}
