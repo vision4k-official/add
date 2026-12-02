@@ -3352,46 +3352,69 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
   var ICON={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
             warn:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
             bad:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></svg>'};
+  var E="vision4k.support@gmail.com";
+  var DS={
+   en:{eye:"DEVICE RECOGNIZED",trial:"Free trial active",active:"Active",life:"Lifetime access",exp:"Access expired",trialEnds:"Trial ends on",activeUntil:"Active until",trialNo:"Free trial",activeNo:"Your device is active.",lifeSub:"Your device is activated permanently. No expiry date.",expSub:"Your access ended on",expSub2:"The access for this device has ended.",help:"Need help?"},
+   sq:{eye:"PAJISJA U NJOH",trial:"Prova falas është aktive",active:"Aktiv",life:"Akses i përhershëm",exp:"Aksesi ka skaduar",trialEnds:"Prova përfundon më",activeUntil:"Aktiv deri më",trialNo:"Provë falas",activeNo:"Pajisja jote është aktive.",lifeSub:"Pajisja jote është aktivizuar përgjithmonë. Pa datë skadimi.",expSub:"Aksesi yt përfundoi më",expSub2:"Aksesi për këtë pajisje ka përfunduar.",help:"Ke nevojë për ndihmë?"},
+   es:{eye:"DISPOSITIVO RECONOCIDO",trial:"Prueba gratuita activa",active:"Activo",life:"Acceso de por vida",exp:"Acceso caducado",trialEnds:"La prueba termina el",activeUntil:"Activo hasta el",trialNo:"Prueba gratuita",activeNo:"Tu dispositivo está activo.",lifeSub:"Tu dispositivo está activado de forma permanente. Sin fecha de caducidad.",expSub:"Tu acceso terminó el",expSub2:"El acceso de este dispositivo ha terminado.",help:"¿Necesitas ayuda?"},
+   de:{eye:"GERÄT ERKANNT",trial:"Gratis-Test aktiv",active:"Aktiv",life:"Lebenslanger Zugang",exp:"Zugang abgelaufen",trialEnds:"Test endet am",activeUntil:"Aktiv bis",trialNo:"Gratis-Test",activeNo:"Ihr Gerät ist aktiv.",lifeSub:"Ihr Gerät ist dauerhaft aktiviert. Kein Ablaufdatum.",expSub:"Ihr Zugang endete am",expSub2:"Der Zugang für dieses Gerät ist beendet.",help:"Brauchen Sie Hilfe?"},
+   ar:{eye:"تم التعرف على الجهاز",trial:"التجربة المجانية فعّالة",active:"مفعّل",life:"وصول مدى الحياة",exp:"انتهى الاشتراك",trialEnds:"تنتهي التجربة في",activeUntil:"مفعّل حتى",trialNo:"تجربة مجانية",activeNo:"جهازك مفعّل.",lifeSub:"تم تفعيل جهازك بشكل دائم. بدون تاريخ انتهاء.",expSub:"انتهى اشتراكك في",expSub2:"انتهى الاشتراك لهذا الجهاز.",help:"تحتاج مساعدة؟"},
+   it:{eye:"DISPOSITIVO RICONOSCIUTO",trial:"Prova gratuita attiva",active:"Attivo",life:"Accesso a vita",exp:"Accesso scaduto",trialEnds:"La prova termina il",activeUntil:"Attivo fino al",trialNo:"Prova gratuita",activeNo:"Il tuo dispositivo è attivo.",lifeSub:"Il tuo dispositivo è attivato in modo permanente. Nessuna scadenza.",expSub:"Il tuo accesso è terminato il",expSub2:"L'accesso per questo dispositivo è terminato.",help:"Serve aiuto?"},
+   fr:{eye:"APPAREIL RECONNU",trial:"Essai gratuit actif",active:"Actif",life:"Accès à vie",exp:"Accès expiré",trialEnds:"L'essai se termine le",activeUntil:"Actif jusqu'au",trialNo:"Essai gratuit",activeNo:"Votre appareil est actif.",lifeSub:"Votre appareil est activé de façon permanente. Pas de date d'expiration.",expSub:"Votre accès a pris fin le",expSub2:"L'accès de cet appareil est terminé.",help:"Besoin d'aide ?"},
+   ro:{eye:"DISPOZITIV RECUNOSCUT",trial:"Perioada de probă este activă",active:"Activ",life:"Acces pe viață",exp:"Acces expirat",trialEnds:"Proba se termină pe",activeUntil:"Activ până pe",trialNo:"Probă gratuită",activeNo:"Dispozitivul tău este activ.",lifeSub:"Dispozitivul tău este activat permanent. Fără dată de expirare.",expSub:"Accesul tău s-a încheiat pe",expSub2:"Accesul pentru acest dispozitiv s-a încheiat.",help:"Ai nevoie de ajutor?"},
+   pt:{eye:"DISPOSITIVO RECONHECIDO",trial:"Teste gratuito ativo",active:"Ativo",life:"Acesso vitalício",exp:"Acesso expirado",trialEnds:"O teste termina em",activeUntil:"Ativo até",trialNo:"Teste gratuito",activeNo:"O seu dispositivo está ativo.",lifeSub:"O seu dispositivo está ativado permanentemente. Sem data de expiração.",expSub:"O seu acesso terminou em",expSub2:"O acesso deste dispositivo terminou.",help:"Precisa de ajuda?"}
+  };
   function $(i){return document.getElementById(i);}
-  window.v4kStatusCard=function(data){
-    var box=$("devStatus"); if(!box||!data) return;
-    var raw=String(data.deviceExpiresAt||data.device_expires_at||data.expiredDate||data.expired_date||data.expires_at||"").trim().slice(0,10);
-    var tv=data.is_trial!=null?data.is_trial:(data.isTrial!=null?data.isTrial:data.is_trial_device);
-    var trial=(tv===true||tv===1||tv==="1"||String(tv).toLowerCase()==="true");
-    var m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/), n=null, dateTxt="";
-    if(m&&raw!=="2099-12-31"){var end=new Date(+m[1],+m[2]-1,+m[3]),today=new Date();today.setHours(0,0,0,0);n=Math.ceil((end-today)/86400000);dateTxt=end.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});}
+  function lang(){var l=(document.documentElement.lang||"en").slice(0,2);return DS[l]?l:"en";}
+  function L(k){return (DS[lang()]&&DS[lang()][k])||DS.en[k];}
+  function dayTxt(n){var f=(window.t&&window.t("days_left"))||"{n} days left";return f.replace("{n}",n);}
+  var last=null;
+  function render(){
+    var box=$("devStatus"); if(!box||!last) return;
+    if(last.t==="hide"){box.hidden=true;return;}
     var mac="";try{mac=sessionStorage.getItem("vision4k_mac")||"";}catch(e){}
-    var known=(tv!==undefined&&tv!==null)||!!raw;
-    if(!known){box.hidden=true;return;}
-    /* a trial never lasts longer than 31 days: if the flag still says trial but the date is further away, the device was activated */
-    if(trial&&n!==null&&n>31)trial=false;
-    var life=(m&&+m[1]>=2090);
-    var kind="ok",title,sub;
-    if(life&&!trial){title="Lifetime access";sub="Your device is activated permanently. No expiry date.";}
-    else if(n!==null&&n<=0){kind="bad";title="Access expired";sub="Your access ended on "+dateTxt+". Need help? vision4k.support@gmail.com";}
-    else{
-      title=trial?"Free trial active":"Active";
-      if(trial)kind="warn";
-      if(n===null){sub=trial?"Free trial":"Your device is active.";}
-      else{sub=(trial?"Trial ends on ":"Active until ")+dateTxt+" \u00b7 "+n+(n===1?" day left":" days left");}
+    var kind=last.kind,title=last.title,sub=last.sub;
+    if(last.t==="fail"){mac=last.mac||mac;}
+    var dt=last.date?last.date.toLocaleDateString(lang()==="ar"?"ar":lang(),{day:"2-digit",month:"short",year:"numeric"}):"";
+    var T={ok:"active",warn:"trial"};
+    switch(last.t){
+      case "life": title=L("life");sub=L("lifeSub");break;
+      case "expired": title=L("exp");sub=L("expSub")+" "+dt+". "+L("help")+" "+E;break;
+      case "fail": title=L("exp");sub=L("expSub2")+" "+L("help")+" "+E;break;
+      case "trial": title=L("trial");sub=(last.n===null)?L("trialNo"):L("trialEnds")+" "+dt+" · "+dayTxt(last.n);break;
+      case "active": title=L("active");sub=(last.n===null)?L("activeNo"):L("activeUntil")+" "+dt+" · "+dayTxt(last.n);break;
     }
     box.className="dev-status"+(kind==="ok"?"":" "+kind);
     $("dsIc").innerHTML=ICON[kind];
-    $("dsEye").textContent="DEVICE RECOGNIZED"+(mac?" \u00b7 "+mac:"");
+    $("dsEye").textContent=L("eye")+(mac?" · "+mac:"");
     $("dsTitle").textContent=title; $("dsSub").textContent=sub; box.hidden=false;
+  }
+  window.v4kStatusCard=function(data){
+    if(!data) return;
+    var raw=String(data.deviceExpiresAt||data.device_expires_at||data.expiredDate||data.expired_date||data.expires_at||"").trim().slice(0,10);
+    var tv=data.is_trial!=null?data.is_trial:(data.isTrial!=null?data.isTrial:data.is_trial_device);
+    var trial=(tv===true||tv===1||tv==="1"||String(tv).toLowerCase()==="true");
+    var m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/), n=null, end=null;
+    if(m&&raw!=="2099-12-31"){end=new Date(+m[1],+m[2]-1,+m[3]);var today=new Date();today.setHours(0,0,0,0);n=Math.ceil((end-today)/86400000);}
+    var known=(tv!==undefined&&tv!==null)||!!raw;
+    if(!known){last={t:"hide"};render();return;}
+    /* a trial never lasts longer than 31 days: if the flag still says trial but the date is further away, the device was activated */
+    if(trial&&n!==null&&n>31)trial=false;
+    var life=(m&&+m[1]>=2090);
+    if(life&&!trial) last={t:"life",kind:"ok"};
+    else if(n!==null&&n<=0) last={t:"expired",kind:"bad",date:end};
+    else last={t:trial?"trial":"active",kind:trial?"warn":"ok",n:n,date:end};
+    render();
   };
   window.v4kStatusFail=function(mac,msg){
-    var box=$("devStatus"); if(!box) return;
-    if(!/expired/i.test(msg)){box.hidden=true;return;}
-    box.className="dev-status bad";
-    $("dsIc").innerHTML=ICON.bad;
-    $("dsEye").textContent="DEVICE RECOGNIZED"+(mac?" \u00b7 "+mac:"");
-    $("dsTitle").textContent="Access expired";
-    $("dsSub").textContent="The access for this device has ended. Need help? vision4k.support@gmail.com";
-    box.hidden=false;
+    if(!/expired/i.test(msg)){last={t:"hide"};render();return;}
+    last={t:"fail",kind:"bad",mac:mac};render();
   };
+  /* re-translate when the language changes (the page calls refreshDays on every language change) */
+  var prev=window.refreshDays;
+  window.refreshDays=function(){ if(prev) prev.apply(this,arguments); try{render();}catch(e){} };
   /* remember the MAC (never the key) on this browser */
-  try{var last=localStorage.getItem("vision4k_mac_last"),el=$("mac");if(last&&el&&!el.value)el.value=last;}catch(e){}
+  try{var lm=localStorage.getItem("vision4k_mac_last"),el=$("mac");if(lm&&el&&!el.value)el.value=lm;}catch(e){}
 })();
 </script>
 </body>
