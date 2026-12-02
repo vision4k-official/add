@@ -1559,6 +1559,20 @@ label{color:#000!important}
 .gv-note{margin:16px 0 0;font-size:11.5px;color:#93abc5;line-height:1.6}
 @media(max-width:680px){.gv-card{padding:22px 18px}.gv-grid{grid-template-columns:1fr}}
 </style>
+<style id="ds-css">
+.dev-status{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,rgba(62,194,122,.16),rgba(18,55,91,.45));border:1px solid rgba(62,194,122,.4)}
+.dev-status[hidden]{display:none}
+.dev-status .ds-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(135deg,#3ec27a,#1b9a5a)}
+.dev-status .ds-ic svg{width:22px;height:22px}
+.dev-status .ds-tx{flex:1;min-width:0}
+.dev-status .ds-eyebrow{font-size:11px;letter-spacing:1px;font-weight:800;color:#7fe0ad}
+.dev-status .ds-title{font-size:16px;font-weight:800;color:#fff;margin-top:2px}
+.dev-status .ds-sub{font-size:12px;color:#a9c0d8;margin-top:2px;line-height:1.5}
+.dev-status.warn{background:linear-gradient(120deg,rgba(245,179,53,.16),rgba(18,55,91,.45));border-color:rgba(245,179,53,.45)}
+.dev-status.warn .ds-ic{background:linear-gradient(135deg,#f5b335,#e08a12)}.dev-status.warn .ds-eyebrow{color:#ffd27a}
+.dev-status.bad{background:linear-gradient(120deg,rgba(238,53,80,.16),rgba(18,55,91,.45));border-color:rgba(238,53,80,.45)}
+.dev-status.bad .ds-ic{background:linear-gradient(135deg,#ee3550,#c1173a)}.dev-status.bad .ds-eyebrow{color:#ff9aa9}
+</style>
 </head>
 <body>
 
@@ -1877,6 +1891,10 @@ dt.forEach(function(d,i){d.addEventListener("click",function(){go(i);run()})});r
     </details>
 
     <div id="manager" class="manager">
+      <div id="devStatus" class="dev-status" hidden>
+        <div class="ds-ic" id="dsIc" aria-hidden="true"></div>
+        <div class="ds-tx"><div class="ds-eyebrow" id="dsEye">DEVICE STATUS</div><div class="ds-title" id="dsTitle"></div><div class="ds-sub" id="dsSub"></div></div>
+      </div>
       <div class="manager-head">
         <h3>Your Playlists</h3>
         <div class="head-right">
@@ -2274,6 +2292,7 @@ function formatMacInput(el) {
     window.refreshDays();
   }
   function updateAccessInfo(data) {
+    try { if (window.v4kStatusCard) window.v4kStatusCard(data); } catch (e) {}
     updateDays(data);
     const state = $("accessState");
     const expiry = $("accessExpiry");
@@ -2415,6 +2434,7 @@ function formatMacInput(el) {
       updateAccessInfo(data);
       setStatus("Device connected successfully.", "ok");
       sessionStorage.setItem("vision4k_mac", mac);
+      try { localStorage.setItem("vision4k_mac_last", mac); } catch (e) {}
       sessionStorage.setItem("vision4k_key", key);
       window.dispatchEvent(new CustomEvent("v4k:paired", {detail: {mac: mac, key: key}}));
     } catch (err) {
@@ -2443,6 +2463,7 @@ function formatMacInput(el) {
     auth = null;
     sessionStorage.removeItem("vision4k_mac");
     sessionStorage.removeItem("vision4k_key");
+    try { localStorage.removeItem("vision4k_mac_last"); } catch (e) {}
     window.dispatchEvent(new CustomEvent("v4k:unpaired"));
     $("key").value = "";
     $("manager").classList.remove("show");
@@ -3325,5 +3346,38 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
 })();
 </script>
 <style id="v4k-modalchat-end"></style>
+<script id="ds-js">
+(function(){
+  var ICON={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+            warn:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+            bad:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></svg>'};
+  function $(i){return document.getElementById(i);}
+  window.v4kStatusCard=function(data){
+    var box=$("devStatus"); if(!box||!data) return;
+    var raw=String(data.deviceExpiresAt||data.device_expires_at||data.expiredDate||data.expired_date||data.expires_at||"").trim().slice(0,10);
+    var tv=data.is_trial!=null?data.is_trial:(data.isTrial!=null?data.isTrial:data.is_trial_device);
+    var trial=(tv===true||tv===1||tv==="1"||String(tv).toLowerCase()==="true");
+    var m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/), n=null, dateTxt="";
+    if(m&&raw!=="2099-12-31"){var end=new Date(+m[1],+m[2]-1,+m[3]),today=new Date();today.setHours(0,0,0,0);n=Math.ceil((end-today)/86400000);dateTxt=end.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});}
+    var mac="";try{mac=sessionStorage.getItem("vision4k_mac")||"";}catch(e){}
+    var life=(m&&+m[1]>=2090);
+    var kind="ok",title,sub;
+    if(life&&!trial){title="Lifetime access";sub="Your device is activated permanently. No expiry date.";}
+    else if(n!==null&&n<=0){kind="bad";title="Access expired";sub="Your access ended on "+dateTxt+". Need help? vision4k.support@gmail.com";}
+    else{
+      title=trial?"Free trial active":"Active";
+      if(trial)kind="warn";
+      if(n===null){sub=trial?"Free trial":"Your device is active.";}
+      else{sub=(trial?"Trial ends on ":"Active until ")+dateTxt+" \u00b7 "+n+(n===1?" day left":" days left");}
+    }
+    box.className="dev-status"+(kind==="ok"?"":" "+kind);
+    $("dsIc").innerHTML=ICON[kind];
+    $("dsEye").textContent="DEVICE RECOGNIZED"+(mac?" \u00b7 "+mac:"");
+    $("dsTitle").textContent=title; $("dsSub").textContent=sub; box.hidden=false;
+  };
+  /* remember the MAC (never the key) on this browser */
+  try{var last=localStorage.getItem("vision4k_mac_last"),el=$("mac");if(last&&el&&!el.value)el.value=last;}catch(e){}
+})();
+</script>
 </body>
 </html>
