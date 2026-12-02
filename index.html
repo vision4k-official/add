@@ -3360,6 +3360,8 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
     var m=raw.match(/^(\d{4})-(\d{2})-(\d{2})$/), n=null, dateTxt="";
     if(m&&raw!=="2099-12-31"){var end=new Date(+m[1],+m[2]-1,+m[3]),today=new Date();today.setHours(0,0,0,0);n=Math.ceil((end-today)/86400000);dateTxt=end.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});}
     var mac="";try{mac=sessionStorage.getItem("vision4k_mac")||"";}catch(e){}
+    var known=(tv!==undefined&&tv!==null)||!!raw;
+    if(!known){box.hidden=true;return;}
     var life=(m&&+m[1]>=2090);
     var kind="ok",title,sub;
     if(life&&!trial){title="Lifetime access";sub="Your device is activated permanently. No expiry date.";}
