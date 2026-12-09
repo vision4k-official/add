@@ -2309,8 +2309,9 @@ function formatMacInput(el) {
     const trialValue = data.is_trial ?? data.isTrial ?? data.is_trial_device ?? null;
     if (trialValue !== null && trialValue !== undefined) {
       const isTrial = trialValue === true || trialValue === 1 || trialValue === "1" || String(trialValue).toLowerCase() === "true";
-      state.textContent = isTrial ? "FREE TRIAL • 1 MONTH" : "ACTIVE ACCESS";
+      state.textContent = isTrial ? "" : "ACTIVE ACCESS";
       state.className = "access-state " + (isTrial ? "trial" : "active");
+      state.style.display = isTrial ? "none" : "";
     } else if (state.textContent === "ACCESS STATUS") {
       state.textContent = "ACCESS EXTENSION";
       state.className = "access-state";
