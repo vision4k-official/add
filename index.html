@@ -2960,7 +2960,7 @@ function formatMacInput(el) {
   var WHATSAPP   = "447727188441"; // digits only, with country code
   var PLANS = [
     {id: "6m",   label: "6 months",  title: "6 Months",  price: 5.59,  per: ""},
-    {id: "12m",  label: "12 months", title: "12 Months", price: 8.69,  per: ""},
+    {id: "12m",  label: "12 months", title: "12 Months", price: 8.69,  per: "", badge: "MOST POPULAR"},
     {id: "life", label: "lifetime",  title: "Lifetime",  price: 14.69, per: ""}
   ];
   var EUR_PER_USD = 0.88;          // approximate; update from time to time
@@ -2975,9 +2975,9 @@ function formatMacInput(el) {
   PLANS.forEach(function (p) {
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "pay-plan";
+    b.className = "pay-plan" + (p.badge ? " has-badge" : "");
     b.setAttribute("aria-pressed", "false");
-    b.innerHTML = '<span class="pp-left"><span class="pp-label">' + p.title + '</span>' + (p.per ? '<small class="pp-per">' + p.per + '</small>' : '') + '</span><span class="pp-right"><b>$' + p.price.toFixed(2) + '</b><small class="pp-eur">≈ €' + (p.price * EUR_PER_USD).toFixed(2) + '</small></span>';
+    b.innerHTML = (p.badge ? '<span class="pp-badge">' + p.badge + '</span>' : '') + '<span class="pp-left"><span class="pp-label">' + p.title + '</span>' + (p.per ? '<small class="pp-per">' + p.per + '</small>' : '') + '</span><span class="pp-right"><b>$' + p.price.toFixed(2) + '</b><small class="pp-eur">~ €' + (p.price * EUR_PER_USD).toFixed(2) + '</small></span>';
     b.addEventListener("click", function () {
       sel = p;
       [].forEach.call(plansEl.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
@@ -2991,6 +2991,9 @@ function formatMacInput(el) {
     n.className = "pay-eur-note";
     n.textContent = "Euro amounts are approximate. You pay in USDT.";
     plansEl.parentNode.insertBefore(n, plansEl.nextSibling);
+    var st = document.createElement("style");
+    st.textContent = "#payPlans .pay-plan{position:relative}#payPlans .pay-plan.has-badge{overflow:visible !important;border-color:rgba(98,220,255,.75) !important;box-shadow:0 0 0 2px rgba(61,214,245,.18),0 10px 24px -10px rgba(31,182,232,.45)}#payPlans .pp-badge{position:absolute;top:-10px;right:14px;background:linear-gradient(135deg,#1fb6e8,#1d6fe0);color:#fff;font-size:10px;font-weight:900;letter-spacing:.7px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 16px rgba(31,182,232,.45);white-space:nowrap;z-index:2}";
+    document.head.appendChild(st);
   })();
 
   function readMac() {
@@ -3529,3 +3532,4 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
 </script>
 </body>
 </html>
+
