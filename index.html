@@ -2959,8 +2959,8 @@ function formatMacInput(el) {
   var BINANCE_ID = "";   // manual Binance payment removed from the public page
   var WHATSAPP   = "447727188441"; // digits only, with country code
   var PLANS = [
-    {id: "6m",   label: "6 months",  title: "6 Months",  price: 5.59,  per: ""},
-    {id: "12m",  label: "12 months", title: "12 Months", price: 8.69,  per: "", badge: "MOST POPULAR"},
+    {id: "6m",   label: "6 months",  title: "6 Months",  price: 5.69,  per: ""},
+    {id: "12m",  label: "12 months", title: "12 Months", price: 8.69,  per: ""},
     {id: "life", label: "lifetime",  title: "Lifetime",  price: 14.69, per: ""}
   ];
   var EUR_PER_USD = 0.88;          // approximate; update from time to time
@@ -2977,7 +2977,7 @@ function formatMacInput(el) {
     b.type = "button";
     b.className = "pay-plan" + (p.badge ? " has-badge" : "");
     b.setAttribute("aria-pressed", "false");
-    b.innerHTML = (p.badge ? '<span class="pp-badge">' + p.badge + '</span>' : '') + '<span class="pp-left"><span class="pp-label">' + p.title + '</span>' + (p.per ? '<small class="pp-per">' + p.per + '</small>' : '') + '</span><span class="pp-right"><b>$' + p.price.toFixed(2) + '</b><small class="pp-eur">~ €' + (p.price * EUR_PER_USD).toFixed(2) + '</small></span>';
+    b.innerHTML = (p.badge ? '<span class="pp-badge">' + p.badge + '</span>' : '') + '<span class="pp-left"><span class="pp-label">' + p.title + '</span>' + (p.per ? '<small class="pp-per">' + p.per + '</small>' : '') + '</span><span class="pp-right"><b>$' + p.price.toFixed(2) + '</b><small class="pp-eur">~ €' + (p.price * EUR_PER_USD).toFixed(2) + '</small></span><span class="pp-feats">' + ["M3U &amp; Xtream Codes", "Up to 5 playlists", "Live, Movies &amp; Series", "TV, box, phone &amp; tablet", "Automatic activation"].map(function (f) { return '<span>\u2713 ' + f + '</span>'; }).join("") + '</span>';
     b.addEventListener("click", function () {
       sel = p;
       [].forEach.call(plansEl.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
@@ -3530,6 +3530,13 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
   window.addEventListener("load",function(){setTimeout(re,200);});
 })();
 </script>
+<style id="v4k-cards">
+#payPlans{grid-template-columns:repeat(auto-fit,minmax(210px,1fr)) !important;gap:16px 12px !important}
+#payPlans .pay-plan{flex-direction:column !important;justify-content:flex-start !important;align-items:flex-start !important;gap:10px;text-align:left}
+#payPlans .pp-right{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#payPlans .pp-feats{display:flex;flex-direction:column;align-self:stretch;font-size:13px;font-weight:600;line-height:1.4}
+#payPlans .pay-plan .pp-feats>span{padding:6px 0 !important;border-top:1px solid rgba(160,200,255,.18) !important}
+</style>
 </body>
 </html>
 
