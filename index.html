@@ -3537,6 +3537,141 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
 #payPlans .pp-feats{display:flex;flex-direction:column;align-self:stretch;font-size:13px;font-weight:600;line-height:1.4}
 #payPlans .pay-plan .pp-feats>span{padding:6px 0 !important;border-top:1px solid rgba(160,200,255,.18) !important}
 </style>
+<!-- Vision 4K Lifetime Promo Popup -->
+<style>
+  #v4k-promo-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #v4k-promo-box {
+    background: #111827;
+    color: #f9fafb;
+    border: 1px solid #f59e0b;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 100%;
+    padding: 28px 24px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  #v4k-promo-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  #v4k-promo-close:hover { color: #fff; }
+  .v4k-badge {
+    display: inline-block;
+    background: #f59e0b;
+    color: #111827;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .v4k-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+  .v4k-price {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fbbf24;
+    margin: 12px 0;
+  }
+  .v4k-price span {
+    font-size: 18px;
+    color: #9ca3af;
+    text-decoration: line-through;
+    margin-left: 8px;
+    font-weight: 500;
+  }
+  .v4k-desc {
+    font-size: 14px;
+    color: #d1d5db;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .v4k-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 16px;
+    background: linear-gradient(90deg, #f59e0b, #ea580c);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  .v4k-btn:hover { opacity: 0.92; }
+</style>
+
+<div id="v4k-promo-overlay">
+  <div id="v4k-promo-box">
+    <button id="v4k-promo-close" aria-label="Close">&times;</button>
+    <div class="v4k-badge">Limited-Time Offer</div>
+    <h2 class="v4k-title">Vision 4K Lifetime Plan</h2>
+    <div class="v4k-price">$10 <span>$14.69</span></div>
+    <p class="v4k-desc">
+      Pay once, use forever — no renewals.<br>
+      Instant automatic activation.<br>
+      <strong>Valid until December 31, 2026.</strong>
+    </p>
+    <button class="v4k-btn" id="v4k-promo-cta">Activate Now</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const expiry = new Date("2026-12-31T23:59:59");
+    const overlay = document.getElementById("v4k-promo-overlay");
+    const closeBtn = document.getElementById("v4k-promo-close");
+    const ctaBtn = document.getElementById("v4k-promo-cta");
+
+    function closePopup() {
+      overlay.style.display = "none";
+      sessionStorage.setItem("v4k_promo_seen", "1");
+    }
+
+    if (new Date() <= expiry && !sessionStorage.getItem("v4k_promo_seen")) {
+      setTimeout(() => {
+        overlay.style.display = "flex";
+      }, 600);
+    }
+
+    closeBtn.addEventListener("click", closePopup);
+    ctaBtn.addEventListener("click", () => {
+      closePopup();
+      const plans = document.getElementById("plans");
+      if (plans) plans.scrollIntoView({ behavior: "smooth" });
+    });
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closePopup();
+    });
+  })();
+</script>
+
 </body>
 </html>
 
