@@ -2959,6 +2959,7 @@ function formatMacInput(el) {
   var BINANCE_ID = "";   // manual Binance payment removed from the public page
   var WHATSAPP   = "447727188441"; // digits only, with country code
   var PLANS = [
+    {id: "3m",   label: "3 months",  title: "3 Months",  price: 1.00,  per: ""},
     {id: "6m",   label: "6 months",  title: "6 Months",  price: 5.69,  per: ""},
     {id: "12m",  label: "12 months", title: "12 Months", price: 8.69,  per: ""},
     {id: "life", label: "lifetime",  title: "Lifetime",  price: 14.69, per: ""}
@@ -3327,7 +3328,7 @@ setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if
   if (once("visit")) send("visit");
   function route() { if (/^#activate/.test(location.hash) && once("activate")) send("activate"); }
   route(); window.addEventListener("hashchange", route);
-  var ids = ["6m", "12m", "life"];
+  var ids = ["3m", "6m", "12m", "life"];
   document.addEventListener("click", function (ev) {
     var t = ev.target; if (!t || !t.closest) return;
     var b = t.closest("#payPlans .pay-plan");
