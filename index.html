@@ -3608,7 +3608,13 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
     font-size: 14px;
     color: #d1d5db;
     line-height: 1.5;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
+  }
+  .v4k-note {
+    font-size: 12px;
+    color: #fbbf24;
+    line-height: 1.4;
+    margin: -6px 0 16px;
   }
   .v4k-btn {
     display: inline-block;
@@ -3635,43 +3641,49 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
     <div class="v4k-price">$10 <span>$14.69</span></div>
     <p class="v4k-desc">
       Pay once, use forever — no renewals.<br>
-      Instant automatic activation.<br>
       <strong>Valid until December 31, 2026.</strong>
     </p>
-    <button class="v4k-btn" id="v4k-promo-cta">Activate Now</button>
+    <p class="v4k-note">
+      Please write your <strong>MAC Address</strong> in the PayPal note so we can activate your device.
+    </p>
+    <button class="v4k-btn" id="v4k-promo-cta">Pay $10 via PayPal</button>
   </div>
 </div>
 
 <script>
   (function () {
-    const expiry = new Date("2026-12-31T23:59:59");
-    const overlay = document.getElementById("v4k-promo-overlay");
-    const closeBtn = document.getElementById("v4k-promo-close");
-    const ctaBtn = document.getElementById("v4k-promo-cta");
+    var expiry = new Date("2026-12-31T23:59:59");
+    var overlay = document.getElementById("v4k-promo-overlay");
+    var closeBtn = document.getElementById("v4k-promo-close");
+    var ctaBtn = document.getElementById("v4k-promo-cta");
+    if (!overlay) return;
 
     function closePopup() {
       overlay.style.display = "none";
-      sessionStorage.setItem("v4k_promo_seen", "1");
+      try { sessionStorage.setItem("v4k_promo_seen", "1"); } catch (e) {}
     }
 
-    if (new Date() <= expiry && !sessionStorage.getItem("v4k_promo_seen")) {
-      setTimeout(() => {
+    var seen = false;
+    try { seen = !!sessionStorage.getItem("v4k_promo_seen"); } catch (e) {}
+
+    if (new Date() <= expiry && !seen) {
+      setTimeout(function () {
         overlay.style.display = "flex";
       }, 600);
     }
 
-    closeBtn.addEventListener("click", closePopup);
-    ctaBtn.addEventListener("click", () => {
-      closePopup();
-      const plans = document.getElementById("plans");
-      if (plans) plans.scrollIntoView({ behavior: "smooth" });
-    });
-    overlay.addEventListener("click", (e) => {
+    if (closeBtn) closeBtn.addEventListener("click", closePopup);
+    if (ctaBtn) {
+      ctaBtn.addEventListener("click", function () {
+        closePopup();
+        window.open("https://www.paypal.com/ncp/payment/GEFWBHLMTMXPL", "_blank");
+      });
+    }
+    overlay.addEventListener("click", function (e) {
       if (e.target === overlay) closePopup();
     });
   })();
 </script>
-
 </body>
 </html>
 
