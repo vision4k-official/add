@@ -1835,6 +1835,14 @@ dt.forEach(function(d,i){d.addEventListener("click",function(){go(i);run()})});r
           <li>No crypto yet? Buy USDT on Binance, then send it to the address shown.</li>
         </ul>
       </div>
+      <div id="payPP" class="pay-pp" hidden>
+        <div class="pay-or"><span>or</span></div>
+        <div class="pay-title"><span class="pay-num">3</span>Pay with PayPal or card<span class="pay-tag">PayPal</span></div>
+        <a class="pay-pp-btn" id="payPPBtn" href="#" target="_blank" rel="noopener"><span id="payPPTxt">Pay with PayPal or card</span></a>
+        <div class="pay-pp-note"><b>Important:</b> your MAC address is copied when you press the button. On the PayPal page, paste it in the <b>Note</b> field: <b id="payPPMac" class="pay-pp-mac"></b>
+          <button type="button" id="payPPCopy" class="pay-pp-copy">COPY MAC</button>
+          <div class="pay-pp-sub">We activate your device after we see the payment.</div></div>
+      </div>
       <div style="margin-top:16px;text-align:center">
         <div style="font-size:13px;margin-bottom:8px">Need help with payment or activation?</div>
         <a href="https://wa.me/447727188441?text=Hi%2C%20I%20need%20help%20with%20Vision%204K." target="_blank" rel="noopener" style="display:block;padding:12px;border-radius:18px;border:2px solid #1f9d55;background:#fff;color:#12663a;font-weight:800;text-decoration:none">Chat on WhatsApp</a>
@@ -3683,6 +3691,53 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
       if (e.target === overlay) closePopup();
     });
   })();
+</script>
+<style id="v4pp-css">
+.pay-pp{margin-top:14px}
+.pay-pp-btn{display:flex;align-items:center;justify-content:center;margin:12px 0;padding:16px 14px;border-radius:14px;font-weight:800;font-size:16px;letter-spacing:.3px;color:#fff !important;text-decoration:none;background:linear-gradient(135deg,#0a7fd0,#0070ba) !important;box-shadow:0 10px 24px rgba(0,112,186,.4);transition:transform .15s}
+.pay-pp-btn:active{transform:scale(.98)}
+.pay-pp-note{padding:12px 14px;border-radius:12px;border:1px solid rgba(111,165,220,.35);background:rgba(7,20,46,.6);font-size:13px;line-height:1.6;color:#dbe8f8}
+.pay-pp-mac{display:inline-block;margin:4px 8px 4px 0;color:#f2c94c;font-size:15px;letter-spacing:.5px}
+.pay-pp-copy{border:0;border-radius:8px;padding:6px 12px;font-weight:800;font-size:12px;background:#f2c94c;color:#111;cursor:pointer}
+.pay-pp-sub{margin-top:6px;font-size:12px;color:#9fb3d6}
+</style>
+<script id="v4pp-js">
+(function () {
+  var L = {"6m": "https://www.paypal.com/ncp/payment/6K36LCAQ6NU7L", "12m": "https://www.paypal.com/ncp/payment/MS7VCETXA2P7A", "life": "https://www.paypal.com/ncp/payment/GDZ96V2WQX4CC"};
+  var IDS = ["6m", "12m", "life"];
+  var plans = document.getElementById("payPlans"), auto = document.getElementById("payAuto"),
+      box = document.getElementById("payPP"), btn = document.getElementById("payPPBtn"),
+      txt = document.getElementById("payPPTxt"), macEl = document.getElementById("payPPMac"),
+      cp = document.getElementById("payPPCopy");
+  if (!plans || !auto || !box || !btn) return;
+  function mac() { try { return sessionStorage.getItem("vision4k_mac") || ""; } catch (e) { return ""; } }
+  function copy(m) {
+    try { if (navigator.clipboard && m) navigator.clipboard.writeText(m); } catch (e) {}
+  }
+  function sync() {
+    var idx = -1;
+    [].forEach.call(plans.children, function (c, i) { if (c.getAttribute("aria-pressed") === "true") idx = i; });
+    var id = IDS[idx], m = mac();
+    var ok = !!(id && L[id] && m && !auto.hidden);
+    box.hidden = !ok;
+    if (!ok) return;
+    var b = plans.children[idx].querySelector("b");
+    btn.href = L[id];
+    txt.textContent = "Pay " + (b ? b.textContent : "") + " with PayPal or card";
+    macEl.textContent = m;
+  }
+  try { new MutationObserver(sync).observe(auto, {attributes: true, attributeFilter: ["hidden"]}); } catch (e) {}
+  [].forEach.call(plans.children, function (c) {
+    try { new MutationObserver(sync).observe(c, {attributes: true, attributeFilter: ["aria-pressed"]}); } catch (e) {}
+  });
+  window.addEventListener("v4k:paired", sync);
+  window.addEventListener("v4k:unpaired", sync);
+  btn.addEventListener("click", function () { copy(mac()); });
+  if (cp) cp.addEventListener("click", function () {
+    copy(mac()); var o = cp.textContent; cp.textContent = "COPIED"; setTimeout(function () { cp.textContent = o; }, 1500);
+  });
+  sync();
+})();
 </script>
 </body>
 </html>
