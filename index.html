@@ -3566,148 +3566,109 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
 </style>
 <!-- Vision 4K Lifetime Promo Popup -->
 <style>
-  #v4k-promo-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(4px);
-    z-index: 99999;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-  #v4k-promo-box {
-    background: #111827;
-    color: #f9fafb;
-    border: 1px solid #f59e0b;
-    border-radius: 16px;
-    max-width: 420px;
-    width: 100%;
-    padding: 28px 24px;
-    text-align: center;
-    position: relative;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-  }
-  #v4k-promo-close {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    background: transparent;
-    border: none;
-    color: #9ca3af;
-    font-size: 24px;
-    cursor: pointer;
-    line-height: 1;
-  }
-  #v4k-promo-close:hover { color: #fff; }
-  .v4k-badge {
-    display: inline-block;
-    background: #f59e0b;
-    color: #111827;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 999px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-  .v4k-title {
-    font-size: 22px;
-    font-weight: 800;
-    margin: 0 0 10px;
-  }
-  .v4k-price {
-    font-size: 32px;
-    font-weight: 800;
-    color: #fbbf24;
-    margin: 12px 0;
-  }
-  .v4k-price span {
-    font-size: 18px;
-    color: #9ca3af;
-    text-decoration: line-through;
-    margin-left: 8px;
-    font-weight: 500;
-  }
-  .v4k-desc {
-    font-size: 14px;
-    color: #d1d5db;
-    line-height: 1.5;
-    margin-bottom: 16px;
-  }
-  .v4k-note {
-    font-size: 12px;
-    color: #fbbf24;
-    line-height: 1.4;
-    margin: -6px 0 16px;
-  }
-  .v4k-btn {
-    display: inline-block;
-    width: 100%;
-    padding: 12px 16px;
-    background: linear-gradient(90deg, #f59e0b, #ea580c);
-    color: #fff;
-    font-weight: 700;
-    font-size: 15px;
-    border: none;
-    border-radius: 10px;
-    text-decoration: none;
-    cursor: pointer;
-    box-sizing: border-box;
-  }
-  .v4k-btn:hover { opacity: 0.92; }
+  #v4k-promo-overlay{display:none;position:fixed;inset:0;background:rgba(2,8,18,.8);backdrop-filter:blur(6px);z-index:99999;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,-apple-system,sans-serif;animation:v4kfade .25s ease}
+  @keyframes v4kfade{from{opacity:0}to{opacity:1}}
+  @keyframes v4kpop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  #v4k-promo-box{position:relative;width:100%;max-width:400px;max-height:92vh;overflow:auto;padding:30px 24px 24px;text-align:center;color:#f7faff;border-radius:22px;border:1px solid rgba(245,158,11,.55);background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(245,158,11,.14),transparent 70%),linear-gradient(160deg,#10223c,#070f1e);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 60px rgba(245,158,11,.14);animation:v4kpop .35s ease}
+  #v4k-promo-close{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.06);color:#b6c4d8;font-size:22px;line-height:1;cursor:pointer}
+  #v4k-promo-close:hover{color:#fff;background:rgba(255,255,255,.12)}
+  .v4k-badge{display:inline-block;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#111827;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 14px;border-radius:999px;text-transform:uppercase}
+  .v4k-title{font-size:22px;font-weight:800;letter-spacing:-.4px;margin:16px 0 4px}
+  .v4k-price{font-size:46px;font-weight:800;letter-spacing:-1.5px;color:#fbbf24;line-height:1.1;margin:6px 0}
+  .v4k-price span{font-size:19px;color:#8196b0;text-decoration:line-through;margin-left:8px;font-weight:500;letter-spacing:0}
+  .v4k-desc{font-size:14px;color:#c5d3e5;line-height:1.5;margin:0 0 14px}
+  .v4k-cd{display:flex;gap:8px;justify-content:center;margin:0 0 16px}
+  .v4k-cd div{min-width:58px;padding:9px 6px;border-radius:12px;background:rgba(18,45,78,.7);border:1px solid rgba(112,161,218,.22)}
+  .v4k-cd b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+  .v4k-cd small{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#8fb0d0}
+  .v4k-field{text-align:left;margin:0 0 6px}
+  .v4k-field label{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#d4e3f6;margin-bottom:7px}
+  .v4k-field input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(122,164,212,.3);background:rgba(3,14,29,.7);color:#fff;font-size:15px;letter-spacing:.5px;text-transform:uppercase;outline:none;font-family:inherit}
+  .v4k-field input:focus{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.15)}
+  .v4k-field input.bad{border-color:#ef4444}
+  .v4k-note{font-size:12px;color:#9bb4cc;line-height:1.5;margin:0 0 16px;text-align:left}
+  .v4k-btn{display:block;width:100%;padding:15px 16px;background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;font-weight:800;font-size:15px;letter-spacing:.3px;border:0;border-radius:13px;cursor:pointer;box-shadow:0 12px 28px rgba(234,88,12,.3);font-family:inherit;transition:transform .15s,filter .15s}
+  .v4k-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .v4k-skip{display:block;margin:12px auto 0;background:none;border:0;color:#7f9ab5;font-size:12px;cursor:pointer;font-family:inherit}
+  .v4k-skip:hover{color:#c5d3e5}
+  @media(prefers-reduced-motion:reduce){#v4k-promo-overlay,#v4k-promo-box{animation:none}}
 </style>
 
-<div id="v4k-promo-overlay">
+<div id="v4k-promo-overlay" role="dialog" aria-modal="true" aria-labelledby="v4k-promo-title">
   <div id="v4k-promo-box">
     <button id="v4k-promo-close" aria-label="Close">&times;</button>
     <div class="v4k-badge">Limited-Time Offer</div>
-    <h2 class="v4k-title">Vision 4K Lifetime Plan</h2>
+    <h2 class="v4k-title" id="v4k-promo-title">Vision 4K Lifetime Plan</h2>
     <div class="v4k-price">$10 <span>$14.69</span></div>
-    <p class="v4k-desc">
-      Pay once, use forever — no renewals.<br>
-      <strong>Valid until December 31, 2026.</strong>
-    </p>
-    <p class="v4k-note">
-      Please write your <strong>MAC Address</strong> in the PayPal note so we can activate your device.
-    </p>
+    <p class="v4k-desc">Pay once, use forever &mdash; no renewals.<br><strong>Valid until December 31, 2026.</strong></p>
+    <div class="v4k-cd" id="v4k-promo-cd" aria-live="off"></div>
+    <div class="v4k-field">
+      <label for="v4k-promo-mac">Device MAC address</label>
+      <input id="v4k-promo-mac" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="00:1A:2B:3C:4D:5E" maxlength="17">
+    </div>
+    <p class="v4k-note">Write your MAC address in the PayPal note so we can activate your device. It is copied automatically when you press the button.</p>
     <button class="v4k-btn" id="v4k-promo-cta">Pay $10 via PayPal</button>
+    <button class="v4k-skip" id="v4k-promo-skip" type="button">Maybe later</button>
   </div>
 </div>
 
 <script>
   (function () {
     var expiry = new Date("2026-12-31T23:59:59");
+    var PAY = "https://www.paypal.com/ncp/payment/GEFWBHLMTMXPL";
     var overlay = document.getElementById("v4k-promo-overlay");
-    var closeBtn = document.getElementById("v4k-promo-close");
-    var ctaBtn = document.getElementById("v4k-promo-cta");
     if (!overlay) return;
+    var closeBtn = document.getElementById("v4k-promo-close");
+    var skipBtn = document.getElementById("v4k-promo-skip");
+    var ctaBtn = document.getElementById("v4k-promo-cta");
+    var macIn = document.getElementById("v4k-promo-mac");
+    var cd = document.getElementById("v4k-promo-cd");
+    var timer = null, prevOverflow = "";
 
+    function tick() {
+      var d = Math.max(0, expiry - new Date());
+      var parts = [["Days", 864e5], ["Hours", 36e5], ["Min", 6e4], ["Sec", 1e3]];
+      cd.innerHTML = parts.map(function (p) {
+        var n = Math.floor(d / p[1]); d -= n * p[1];
+        return "<div><b>" + (n < 10 ? "0" : "") + n + "</b><small>" + p[0] + "</small></div>";
+      }).join("");
+    }
+    function openPopup() {
+      var m = ""; try { m = sessionStorage.getItem("vision4k_mac") || ""; } catch (e) {}
+      if (m && !macIn.value) macIn.value = m;
+      prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      overlay.style.display = "flex";
+      tick(); timer = setInterval(tick, 1000);
+    }
     function closePopup() {
       overlay.style.display = "none";
+      document.body.style.overflow = prevOverflow;
+      if (timer) clearInterval(timer);
       try { sessionStorage.setItem("v4k_promo_seen", "1"); } catch (e) {}
     }
-
     var seen = false;
     try { seen = !!sessionStorage.getItem("v4k_promo_seen"); } catch (e) {}
+    if (new Date() <= expiry && !seen) setTimeout(openPopup, 600);
 
-    if (new Date() <= expiry && !seen) {
-      setTimeout(function () {
-        overlay.style.display = "flex";
-      }, 600);
-    }
-
-    if (closeBtn) closeBtn.addEventListener("click", closePopup);
-    if (ctaBtn) {
-      ctaBtn.addEventListener("click", function () {
-        closePopup();
-        window.open("https://www.paypal.com/ncp/payment/GEFWBHLMTMXPL", "_blank");
-      });
-    }
-    overlay.addEventListener("click", function (e) {
-      if (e.target === overlay) closePopup();
+    macIn.addEventListener("input", function () {
+      var v = macIn.value.toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 12);
+      macIn.value = v.replace(/(.{2})(?=.)/g, "$1:");
+      macIn.classList.remove("bad");
+    });
+    closeBtn.addEventListener("click", closePopup);
+    skipBtn.addEventListener("click", closePopup);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) closePopup(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && overlay.style.display === "flex") closePopup();
+    });
+    ctaBtn.addEventListener("click", function () {
+      var m = macIn.value.trim();
+      if (m.length !== 17) { macIn.classList.add("bad"); macIn.focus(); return; }
+      try { sessionStorage.setItem("vision4k_mac", m); } catch (e) {}
+      try { if (navigator.clipboard) navigator.clipboard.writeText(m); } catch (e) {}
+      closePopup();
+      window.open(PAY, "_blank", "noopener");
     });
   })();
 </script>
