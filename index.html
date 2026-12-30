@@ -1794,16 +1794,7 @@ dt.forEach(function(d,i){d.addEventListener("click",function(){go(i);run()})});r
         </div>
         <a class="telegram-join" style="color:#fff !important;-webkit-text-fill-color:#fff;opacity:1;text-shadow:0 1px 2px rgba(0,0,0,.25)" href="https://t.me/+VYSWTQ0QQuJmNzU0" target="_blank" rel="noopener noreferrer" aria-label="Open the Vision 4K Telegram group">JOIN TELEGRAM <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="star-card" id="starCard">
-        <div class="star-t" data-i18n="star_t">How do you like Vision 4K?</div>
-        <div class="stars" id="starRow" role="radiogroup" aria-label="Rate Vision 4K"></div>
-        <div class="star-more" id="starMore" hidden>
-          <textarea id="starTxt" maxlength="300" rows="3" placeholder="Tell us more (optional)"></textarea>
-          <button type="button" class="star-send" id="starSend" data-i18n="star_send">Send rating</button>
-          <div class="star-err" id="starErr" hidden data-i18n="star_err">Could not send. Please try again.</div>
-        </div>
-        <div class="star-thanks" id="starThanks" hidden data-i18n="star_thanks">Thank you for your rating!</div>
-      </div>
+
     </div>
   </section>
 
@@ -1958,6 +1949,17 @@ dt.forEach(function(d,i){d.addEventListener("click",function(){go(i);run()})});r
       <div class="security">
         For privacy, saved playlist details are shown only inside the Edit window of an unlocked playlist.
         After making changes, press <b>UPDATE</b> in Vision 4K.
+      </div>
+
+      <div class="star-card" id="starCard">
+        <div class="star-t" data-i18n="star_t">How do you like Vision 4K?</div>
+        <div class="stars" id="starRow" role="radiogroup" aria-label="Rate Vision 4K"></div>
+        <div class="star-more" id="starMore" hidden>
+          <textarea id="starTxt" maxlength="300" rows="3" placeholder="Tell us more (optional)"></textarea>
+          <button type="button" class="star-send" id="starSend" data-i18n="star_send">Send rating</button>
+          <div class="star-err" id="starErr" hidden data-i18n="star_err">Could not send. Please try again.</div>
+        </div>
+        <div class="star-thanks" id="starThanks" hidden data-i18n="star_thanks">Thank you for your rating!</div>
       </div>
 
 
@@ -3754,6 +3756,7 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
 #v4incl b{display:block;text-align:center;color:#fff}
 </style>
 <style id="v4k-pricing3">#view-activate #payPlans .pp-eur,#view-activate .pay-eur-note{display:none !important}</style>
+<style id="v4rate-css">#manager .star-card{margin:22px 0 0;background:rgba(255,255,255,.04)}</style>
 </body>
 </html>
 
