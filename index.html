@@ -1916,6 +1916,7 @@ dt.forEach(function(d,i){d.addEventListener("click",function(){go(i);run()})});r
     </details>
 
     <div id="manager" class="manager">
+      <a class="v4go" href="#activate"><span data-i18n="nav_act">Activate Device</span><b aria-hidden="true">&rarr;</b></a>
       <div class="manager-head">
         <h3>Your Playlists</h3>
         <div class="head-right">
@@ -3892,6 +3893,12 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
   });
 })();
 </script>
+<style id="v4go-css">
+#manager a.v4go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;margin:0 0 18px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#19c37d,#0b8f62) !important;color:#fff !important;font-size:17px;font-weight:900;text-decoration:none;box-shadow:0 10px 24px rgba(14,159,110,.4)}
+#manager a.v4go span,#manager a.v4go b{color:#fff !important;-webkit-text-fill-color:#fff}
+#manager a.v4go b{font-size:20px}
+[dir=rtl] #manager a.v4go b{transform:scaleX(-1)}
+</style>
 </body>
 </html>
 
