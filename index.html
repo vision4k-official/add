@@ -3766,7 +3766,13 @@ body.v4modal [id^="tawk"],body.v4modal .tawk-min-container,body.v4modal iframe[t
     if (!(c && mac())) bn.href = "#";
   }
   function guard(ev) {
-    if (picked() && mac()) return;
+    if (picked() && mac()) {
+      if (ev.currentTarget === bn) {
+        var l = (document.documentElement.lang || "en").slice(0, 2);
+        bn.href = bn.getAttribute("href").replace(/&lang=[^&]*/, "") + "&lang=" + encodeURIComponent(l);
+      }
+      return;
+    }
     ev.preventDefault();
     msg.textContent = picked() ? "Pair your device first." : "Select a plan first.";
     var to = picked() ? document.getElementById("payNeed") : plans;
